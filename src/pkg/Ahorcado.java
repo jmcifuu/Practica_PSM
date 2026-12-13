@@ -26,7 +26,7 @@ public class Ahorcado {
 
         System.out.println("--- JUEGO DEL AHORCADO ---");
 
-        while (fallos <= maxFallos && !ganado) {
+        while (fallos < maxFallos && !ganado) {
             dibujarAhorcado(fallos);
 
             System.out.print("Palabra: ");
@@ -37,7 +37,7 @@ public class Ahorcado {
             System.out.println("Te quedan " + (maxFallos - fallos) + " intentos.");
 
             System.out.print("Escribe una letra: ");
-            String entrada = sc.next();
+            String entrada = sc.next().toUpperCase();
             char letra = entrada.charAt(0);
 
             boolean acierto = false;
