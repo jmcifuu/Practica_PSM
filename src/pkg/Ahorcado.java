@@ -22,10 +22,11 @@ public class Ahorcado {
 
         int fallos = 0;
         int maxFallos = 6;
+        boolean ganado = false;
 
         System.out.println("--- JUEGO DEL AHORCADO ---");
 
-        while (fallos <= maxFallos) {
+        while (fallos <= maxFallos && !ganado) {
             dibujarAhorcado(fallos);
 
             System.out.print("Palabra: ");
@@ -53,6 +54,20 @@ public class Ahorcado {
                 fallos++;
                 System.out.println("Has fallado!");
             }
+
+            ganado = true;
+            for (int i = 0; i < oculta.length; i++) {
+                if (oculta[i] == '_') {
+                    ganado = false;
+                }
+            }
+        }
+
+        dibujarAhorcado(fallos);
+        if (ganado) {
+            System.out.println("HAS GANADO! La palabra era: " + palabra);
+        } else {
+            System.out.println("HAS PERDIDO! Te has quedado sin intentos. La palabra era: " + palabra);
         }
 
         sc.close();
