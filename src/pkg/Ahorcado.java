@@ -20,14 +20,20 @@ public class Ahorcado {
             oculta[i] = '_';
         }
 
+        int fallos = 0;
+        int maxFallos = 6;
+
         System.out.println("--- JUEGO DEL AHORCADO ---");
 
-        while (true) {
+        while (fallos <= maxFallos) {
+            dibujarAhorcado(fallos);
+
             System.out.print("Palabra: ");
             for (int i = 0; i < oculta.length; i++) {
                 System.out.print(oculta[i] + " ");
             }
             System.out.println();
+            System.out.println("Te quedan " + (maxFallos - fallos) + " intentos.");
 
             System.out.print("Escribe una letra: ");
             String entrada = sc.next();
@@ -42,10 +48,48 @@ public class Ahorcado {
             }
 
             if (acierto) {
-                System.out.println("Has acertado la letra!");
+                System.out.println("Bien, has acertado la letra!");
             } else {
+                fallos++;
                 System.out.println("Has fallado!");
             }
         }
+
+        sc.close();
+    }
+
+    public static void dibujarAhorcado(int fallos) {
+        System.out.println(" +---+");
+        System.out.println(" |   |");
+        if (fallos == 0) {
+            System.out.println("     |");
+            System.out.println("     |");
+            System.out.println("     |");
+        } else if (fallos == 1) {
+            System.out.println(" O   |");
+            System.out.println("     |");
+            System.out.println("     |");
+        } else if (fallos == 2) {
+            System.out.println(" O   |");
+            System.out.println(" |   |");
+            System.out.println("     |");
+        } else if (fallos == 3) {
+            System.out.println(" O   |");
+            System.out.println("/|   |");
+            System.out.println("     |");
+        } else if (fallos == 4) {
+            System.out.println(" O   |");
+            System.out.println("/|\\  |");
+            System.out.println("     |");
+        } else if (fallos == 5) {
+            System.out.println(" O   |");
+            System.out.println("/|\\  |");
+            System.out.println("/    |");
+        } else {
+            System.out.println(" O   |");
+            System.out.println("/|\\  |");
+            System.out.println("/ \\  |");
+        }
+        System.out.println("======");
     }
 }
