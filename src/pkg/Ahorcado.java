@@ -62,14 +62,14 @@ public class Ahorcado {
                 }
             }
         }
-
+        
         dibujarAhorcado(fallos);
         if (ganado) {
             System.out.println("HAS GANADO! La palabra era: " + palabra);
         } else {
             System.out.println("HAS PERDIDO! Te has quedado sin intentos. La palabra era: " + palabra);
         }
-
+        
         sc.close();
     }
 
