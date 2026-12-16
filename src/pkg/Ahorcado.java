@@ -1,4 +1,5 @@
 package pkg;
+
 import java.util.Random;
 import java.util.Scanner;
 
@@ -14,8 +15,15 @@ public class Ahorcado {
         };
 
         String palabra = palabras[rand.nextInt(palabras.length)];
-        char[] oculta = new char[palabra.length()];
 
+        System.out.println("--- JUEGO DEL AHORCADO ---");
+        jugarPartida(palabra, sc);
+
+        sc.close();
+    }
+
+    public static boolean jugarPartida(String palabra, Scanner sc) {
+        char[] oculta = new char[palabra.length()];
         for (int i = 0; i < oculta.length; i++) {
             oculta[i] = '_';
         }
@@ -23,8 +31,6 @@ public class Ahorcado {
         int fallos = 0;
         int maxFallos = 6;
         boolean ganado = false;
-
-        System.out.println("--- JUEGO DEL AHORCADO ---");
 
         while (fallos < maxFallos && !ganado) {
             dibujarAhorcado(fallos);
@@ -62,15 +68,15 @@ public class Ahorcado {
                 }
             }
         }
-        
+
         dibujarAhorcado(fallos);
         if (ganado) {
             System.out.println("HAS GANADO! La palabra era: " + palabra);
         } else {
             System.out.println("HAS PERDIDO! Te has quedado sin intentos. La palabra era: " + palabra);
         }
-        
-        sc.close();
+
+        return ganado;
     }
 
     public static void dibujarAhorcado(int fallos) {
