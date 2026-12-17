@@ -1,25 +1,70 @@
 package pkg;
 
-import java.util.Random;
 import java.util.Scanner;
 
 public class Ahorcado {
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        Random rand = new Random();
 
-        String[] palabras = {
-            "PERRO", "GATO", "CASA", "COCHE", "LIBRO",
-            "MESA", "SILLA", "PLAYA", "FUTBOL", "MUSICA"
-        };
+        System.out.println("--- JUEGO DEL AHORCADO - MODO 2 JUGADORES ---");
 
-        String palabra = palabras[rand.nextInt(palabras.length)];
+        for (int partida = 1; partida <= 2; partida++) {
+            int propone;
+            int adivina;
+            if (partida % 2 != 0) {
+                propone = 1;
+                adivina = 2;
+            } else {
+                propone = 2;
+                adivina = 1;
+            }
 
-        System.out.println("--- JUEGO DEL AHORCADO ---");
-        jugarPartida(palabra, sc);
+            System.out.println("\nPARTIDA " + partida + " -> Propone: Jugador " + propone + " | Adivina: Jugador " + adivina);
+
+            String palabra = pedirPalabraSecreta(sc, propone);
+            limpiarPantalla();
+
+            System.out.println("Jugador " + adivina + ", te toca adivinar la palabra");
+            jugarPartida(palabra, sc);
+        }
 
         sc.close();
+    }
+
+    public static String pedirPalabraSecreta(Scanner sc, int jugador) {
+        String palabra = "";
+        boolean valida = false;
+
+        while (!valida) {
+            System.out.print("Jugador " + jugador + ", escribe la palabra secreta (sin que mire el otro): ");
+            palabra = sc.next().toUpperCase();
+
+            if (esPalabraValida(palabra)) {
+                valida = true;
+            } else {
+                System.out.println("La palabra solo puede tener letras. Intentalo de nuevo.");
+            }
+        }
+        return palabra;
+    }
+
+    public static boolean esPalabraValida(String palabra) {
+        if (palabra == null || palabra.length() == 0) {
+            return false;
+        }
+        for (int i = 0; i < palabra.length(); i++) {
+            if (!esLetraValida(palabra.charAt(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static void limpiarPantalla() {
+        for (int i = 0; i < 50; i++) {
+            System.out.println();
+        }
     }
 
     public static boolean jugarPartida(String palabra, Scanner sc) {
@@ -49,9 +94,9 @@ public class Ahorcado {
             char letra = entrada.charAt(0);
 
             if (!esLetraValida(letra)) {
-                System.out.println(" no es una letra valida, prueba otra vez.");
+                System.out.println("Eso no es una letra valida, prueba otra vez.");
             } else if (yaUsada(letrasUsadas, letra)) {
-                System.out.println("Ya has usado esa letra, prueba con otra.");
+                System.out.println("Ya has usado esa letra prueba con otra.");
             } else {
                 letrasUsadas = letrasUsadas + letra + " ";
 
