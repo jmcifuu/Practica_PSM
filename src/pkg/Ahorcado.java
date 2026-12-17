@@ -31,6 +31,7 @@ public class Ahorcado {
         int fallos = 0;
         int maxFallos = 6;
         boolean ganado = false;
+        String letrasUsadas = "";
 
         while (fallos < maxFallos && !ganado) {
             dibujarAhorcado(fallos);
@@ -40,31 +41,40 @@ public class Ahorcado {
                 System.out.print(oculta[i] + " ");
             }
             System.out.println();
+            System.out.println("Letras usadas: " + letrasUsadas);
             System.out.println("Te quedan " + (maxFallos - fallos) + " intentos.");
 
             System.out.print("Escribe una letra: ");
             String entrada = sc.next().toUpperCase();
             char letra = entrada.charAt(0);
 
-            boolean acierto = false;
-            for (int i = 0; i < palabra.length(); i++) {
-                if (palabra.charAt(i) == letra) {
-                    oculta[i] = letra;
-                    acierto = true;
-                }
-            }
-
-            if (acierto) {
-                System.out.println("Bien, has acertado la letra!");
+            if (!esLetraValida(letra)) {
+                System.out.println(" no es una letra valida, prueba otra vez.");
+            } else if (yaUsada(letrasUsadas, letra)) {
+                System.out.println("Ya has usado esa letra, prueba con otra.");
             } else {
-                fallos++;
-                System.out.println("Has fallado!");
-            }
+                letrasUsadas = letrasUsadas + letra + " ";
 
-            ganado = true;
-            for (int i = 0; i < oculta.length; i++) {
-                if (oculta[i] == '_') {
-                    ganado = false;
+                boolean acierto = false;
+                for (int i = 0; i < palabra.length(); i++) {
+                    if (palabra.charAt(i) == letra) {
+                        oculta[i] = letra;
+                        acierto = true;
+                    }
+                }
+
+                if (acierto) {
+                    System.out.println("Bien, has acertado la letra!");
+                } else {
+                    fallos++;
+                    System.out.println("Has fallado!");
+                }
+
+                ganado = true;
+                for (int i = 0; i < oculta.length; i++) {
+                    if (oculta[i] == '_') {
+                        ganado = false;
+                    }
                 }
             }
         }
@@ -77,6 +87,23 @@ public class Ahorcado {
         }
 
         return ganado;
+    }
+
+    public static boolean esLetraValida(char letra) {
+        if ((letra >= 'A' && letra <= 'Z') || letra == 'Ñ') {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public static boolean yaUsada(String letrasUsadas, char letra) {
+        for (int i = 0; i < letrasUsadas.length(); i++) {
+            if (letrasUsadas.charAt(i) == letra) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public static void dibujarAhorcado(int fallos) {
