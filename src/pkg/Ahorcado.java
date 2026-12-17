@@ -7,9 +7,16 @@ public class Ahorcado {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        System.out.println("--- JUEGO DEL AHORCADO - MODO 2 JUGADORES ---");
+        int puntosJugador1 = 0;
+        int puntosJugador2 = 0;
+        int partida = 1;
 
-        for (int partida = 1; partida <= 2; partida++) {
+        System.out.println("--- JUEGO DEL AHORCADO (v1.1) - MODO 2 JUGADORES ---");
+
+        while (puntosJugador1 < 3 && puntosJugador2 < 3) {
+            System.out.println("\n==================================================");
+            System.out.println("PARTIDA " + partida + " | Marcador: Jugador 1 [" + puntosJugador1 + "] - [" + puntosJugador2 + "] Jugador 2");
+
             int propone;
             int adivina;
             if (partida % 2 != 0) {
@@ -20,13 +27,40 @@ public class Ahorcado {
                 adivina = 1;
             }
 
-            System.out.println("\nPARTIDA " + partida + " -> Propone: Jugador " + propone + " | Adivina: Jugador " + adivina);
+            System.out.println("Propone palabra: Jugador " + propone + " | Adivina: Jugador " + adivina);
 
             String palabra = pedirPalabraSecreta(sc, propone);
             limpiarPantalla();
 
-            System.out.println("Jugador " + adivina + ", te toca adivinar la palabra");
-            jugarPartida(palabra, sc);
+            System.out.println("Jugador " + adivina + ", te toca adivinar la palabra!");
+            boolean adivinado = jugarPartida(palabra, sc);
+
+            if (adivinado) {
+                System.out.println("Punto para el Jugador " + adivina + " por adivinar la palabra!");
+                if (adivina == 1) {
+                    puntosJugador1++;
+                } else {
+                    puntosJugador2++;
+                }
+            } else {
+                System.out.println("Punto para el Jugador " + propone + " porque no han adivinado su palabra!");
+                if (propone == 1) {
+                    puntosJugador1++;
+                } else {
+                    puntosJugador2++;
+                }
+            }
+
+            partida++;
+        }
+
+        System.out.println("\n==================================================");
+        System.out.println("FIN DE LA COMPETICION (MEJOR DE 5)");
+        System.out.println("Marcador final: Jugador 1 [" + puntosJugador1 + "] - [" + puntosJugador2 + "] Jugador 2");
+        if (puntosJugador1 == 3) {
+            System.out.println("GANADOR DE LA SERIE: JUGADOR 1!");
+        } else {
+            System.out.println("GANADOR DE LA SERIE: JUGADOR 2!");
         }
 
         sc.close();
@@ -94,9 +128,9 @@ public class Ahorcado {
             char letra = entrada.charAt(0);
 
             if (!esLetraValida(letra)) {
-                System.out.println("Eso no es una letra valida, prueba otra vez.");
+                System.out.println("Eso no es una letra valida. Prueba otra vez.");
             } else if (yaUsada(letrasUsadas, letra)) {
-                System.out.println("Ya has usado esa letra prueba con otra.");
+                System.out.println("Ya has usado esa letra! No pierdes intento, prueba con otra.");
             } else {
                 letrasUsadas = letrasUsadas + letra + " ";
 
@@ -186,3 +220,4 @@ public class Ahorcado {
         System.out.println("======");
     }
 }
+
