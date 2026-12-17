@@ -1,5 +1,6 @@
 package pkg;
 
+import java.util.Random;
 import java.util.Scanner;
 
 public class Ahorcado {
@@ -7,63 +8,95 @@ public class Ahorcado {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        int puntosJugador1 = 0;
-        int puntosJugador2 = 0;
-        int partida = 1;
+        System.out.println("--- JUEGO DEL AHORCADO (v1.1) ---");
+        String opcion = pedirModoJuego(sc);
 
-        System.out.println("--- JUEGO DEL AHORCADO (v1.1) - MODO 2 JUGADORES ---");
+        if (opcion.equals("1")) {
+            Random rand = new Random();
+            String[] palabras = {
+                "PERRO", "GATO", "CASA", "COCHE", "LIBRO",
+                "MESA", "SILLA", "PLAYA", "FUTBOL", "MUSICA"
+            };
+            String palabra = palabras[rand.nextInt(palabras.length)];
 
-        while (puntosJugador1 < 3 && puntosJugador2 < 3) {
-            System.out.println("\n==================================================");
-            System.out.println("PARTIDA " + partida + " | Marcador: Jugador 1 [" + puntosJugador1 + "] - [" + puntosJugador2 + "] Jugador 2");
-
-            int propone;
-            int adivina;
-            if (partida % 2 != 0) {
-                propone = 1;
-                adivina = 2;
-            } else {
-                propone = 2;
-                adivina = 1;
-            }
-
-            System.out.println("Propone palabra: Jugador " + propone + " | Adivina: Jugador " + adivina);
-
-            String palabra = pedirPalabraSecreta(sc, propone);
-            limpiarPantalla();
-
-            System.out.println("Jugador " + adivina + ", te toca adivinar la palabra!");
-            boolean adivinado = jugarPartida(palabra, sc);
-
-            if (adivinado) {
-                System.out.println("Punto para el Jugador " + adivina + " por adivinar la palabra!");
-                if (adivina == 1) {
-                    puntosJugador1++;
-                } else {
-                    puntosJugador2++;
-                }
-            } else {
-                System.out.println("Punto para el Jugador " + propone + " porque no han adivinado su palabra!");
-                if (propone == 1) {
-                    puntosJugador1++;
-                } else {
-                    puntosJugador2++;
-                }
-            }
-
-            partida++;
-        }
-
-        System.out.println("\n==================================================");
-        System.out.println("FIN DE LA COMPETICION (MEJOR DE 5)");
-        System.out.println("Marcador final: Jugador 1 [" + puntosJugador1 + "] - [" + puntosJugador2 + "] Jugador 2");
-        if (puntosJugador1 == 3) {
-            System.out.println("GANADOR DE LA SERIE: JUGADOR 1!");
+            System.out.println("\n--- MODO CONTRA EL SISTEMA ---");
+            jugarPartida(palabra, sc);
         } else {
-            System.out.println("GANADOR DE LA SERIE: JUGADOR 2!");
+            int puntosJugador1 = 0;
+            int puntosJugador2 = 0;
+            int partida = 1;
+
+            System.out.println("\n--- MODO 2 JUGADORES ---");
+
+            while (puntosJugador1 < 3 && puntosJugador2 < 3) {
+                System.out.println("\n==================================================");
+                System.out.println("PARTIDA " + partida + " | Marcador: Jugador 1 [" + puntosJugador1 + "] - [" + puntosJugador2 + "] Jugador 2");
+
+                int propone;
+                int adivina;
+                if (partida % 2 != 0) {
+                    propone = 1;
+                    adivina = 2;
+                } else {
+                    propone = 2;
+                    adivina = 1;
+                }
+
+                System.out.println("Propone palabra: Jugador " + propone + " | Adivina: Jugador " + adivina);
+
+                String palabra = pedirPalabraSecreta(sc, propone);
+                limpiarPantalla();
+
+                System.out.println("Jugador " + adivina + ", te toca adivinar la palabra!");
+                boolean adivinado = jugarPartida(palabra, sc);
+
+                if (adivinado) {
+                    System.out.println("Punto para el Jugador " + adivina + " por adivinar la palabra!");
+                    if (adivina == 1) {
+                        puntosJugador1++;
+                    } else {
+                        puntosJugador2++;
+                    }
+                } else {
+                    System.out.println("Punto para el Jugador " + propone + " porque no han adivinado su palabra!");
+                    if (propone == 1) {
+                        puntosJugador1++;
+                    } else {
+                        puntosJugador2++;
+                    }
+                }
+
+                partida++;
+            }
+
+            System.out.println("\n==================================================");
+            System.out.println("FIN DE LA COMPETICION (MEJOR DE 5)");
+            System.out.println("Marcador final: Jugador 1 [" + puntosJugador1 + "] - [" + puntosJugador2 + "] Jugador 2");
+            if (puntosJugador1 == 3) {
+                System.out.println("GANADOR DE LA SERIE: JUGADOR 1!");
+            } else {
+                System.out.println("GANADOR DE LA SERIE: JUGADOR 2!");
+            }
         }
 
         sc.close();
+    }
+
+    public static String pedirModoJuego(Scanner sc) {
+        String opcion = "";
+
+        while (!opcion.equals("1") && !opcion.equals("2")) {
+            System.out.println("Elige el modo de juego:");
+            System.out.println("1 - Contra el sistema (1 partida)");
+            System.out.println("2 - Dos jugadores (mejor de 5)");
+            System.out.print("Opcion: ");
+            opcion = sc.next();
+
+            if (!opcion.equals("1") && !opcion.equals("2")) {
+                System.out.println("Opcion no valida. Escribe 1 o 2.");
+            }
+        }
+        return opcion;
     }
 
     public static String pedirPalabraSecreta(Scanner sc, int jugador) {
@@ -96,7 +129,7 @@ public class Ahorcado {
     }
 
     public static void limpiarPantalla() {
-        for (int i = 0; i < 50; i++) {
+        for (int i = 0; i < 30; i++) {
             System.out.println();
         }
     }
